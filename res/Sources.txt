@@ -1,0 +1,10 @@
+BepInEx 6.0.0-be.793 • Unity Mono • Windows x64
+https://builds.bepinex.dev/projects/bepinex_be/793/BepInEx-Unity.Mono-win-x64-6.0.0-be.793%2Bdbc82f0.zip
+https://github.com/BepInEx/BepInEx/tree/dbc82f05b8ea34833de5b6a723eb60dd8398e0b1
+GNU LGPL 2.1. All bundled upstream DLLs and default configuration are unmodified, separately installed and replaceable. Refer to the upstream notices in BepInEx-LICENSE.txt.
+UnityDoorstop 4.6.0 • https://github.com/NeighTools/UnityDoorstop
+HarmonyX • https://github.com/BepInEx/HarmonyX
+MonoMod • https://github.com/MonoMod/MonoMod
+Mono.Cecil • https://github.com/jbevain/cecil
+SemanticVersioning • https://github.com/adamreeve/semver.net
+AssetRipper.Primitives • https://github.com/AssetRipper/AssetRipper.Primitives
