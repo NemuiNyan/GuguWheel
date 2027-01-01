@@ -2,9 +2,9 @@
 
 ## 版本记录
 
-- 安装助手版本为 `1.2.0`，显示在 `ui/view.inl` 的界面与更新说明中。`wheel.rc` 目前只编入图标和内嵌资源，未设置 Windows `VERSIONINFO` 文件属性。
+- 安装助手版本为 `1.2.1`，显示在 `ui/view.inl` 的界面与更新说明中。`wheel.rc` 目前只编入图标和内嵌资源，未设置 Windows `VERSIONINFO` 文件属性。
 - 游戏内插件程序集版本为 `1.0.0`，记录在 `plugin/GuguWheel.csproj` 与 `plugin/WheelPlugin.cs` 的 `[BepInPlugin]` 中。它与安装助手的发布版本分别维护。
-- GitHub Release 标签使用应用发布版本，例如 `v1.2.0`。调整任一版本时，请同时检查安装助手更新说明页、README 与 Release 文案。
+- GitHub Release 标签使用应用发布版本，例如 `v1.2.1`。调整任一版本时，请同时检查安装助手更新说明页、README 与 Release 文案。
 
 ## 源码与依赖边界
 
@@ -18,7 +18,7 @@
 1. 在 Windows x64 上准备 Visual Studio C++ 桌面工具、Windows SDK、.NET SDK、PowerShell 7，以及已安装的游戏目录。
 2. 执行 `pwsh -NoProfile -File ./build.ps1 -GameDir '<游戏 beta 目录>' -Test`，确认插件与安装器零错误构建，内置测试输出 `PASS`。可选的旧版迁移夹具缺失时会显示 `SKIP`，发布说明中不要把它写成已执行的迁移验证。
 3. 在真实游戏目录手动验证安装、升级、快捷键修改、普通卸载及高级卸载。高级卸载遇到被修改的加载文件或额外核心文件时应拒绝执行。测试时不要拿含有未保存作品的游戏进程做强制操作。
-4. 检查 `release/GuguWheel.exe` 能启动、显示 1.2.0、识别当前游戏，并能读取内嵌的使用教程与许可证。
+4. 检查 `release/GuguWheel.exe` 能启动、显示 1.2.1、识别当前游戏，并能读取内嵌的使用教程与许可证。
 
 ## 文档图片
 

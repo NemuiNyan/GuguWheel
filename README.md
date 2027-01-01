@@ -50,7 +50,7 @@ GuguWheel 是面向 Windows x64 版《Draw & Guess》的社区画板轮盘。进
 普通用户只需下载 Release 中的 **`GuguWheel.exe`**。它是包含配套运行时的完整安装器，不需要另外下载 BepInEx 或单独安装 DLL。
 
 1. 保存作品并退出《Draw & Guess》。也可以启动游戏后再按安装助手的提示正常退出。
-2. 打开 [GitHub Releases](https://github.com/NemuiNyan/GuguWheel/releases/latest)，在最新版本 `v1.2.0` 的 Assets 中下载 `GuguWheel.exe`。
+2. 打开 [GitHub Releases](https://github.com/NemuiNyan/GuguWheel/releases/latest)，在最新版本 `v1.2.1` 的 Assets 中下载 `GuguWheel.exe`。
 3. 运行 `GuguWheel.exe`。安装助手会扫描 Steam 游戏库，也可以选择「游戏目录」手动指定。目标目录须包含 `Draw&Guess.exe` 以及 `Draw&Guess_Data/Managed`。
 4. 确认首页显示游戏已就绪后点击「安装轮盘」。首次安装会部署配套的 BepInEx 6.0.0-be.793 Unity Mono x64 运行时、加载器和 GuguWheel 插件。升级已有轮盘时会迁移插件并保留快捷键。
 5. 照常启动 Strokora 和游戏，进入可绘画的画板后按 `Q` 呼出轮盘。想换快捷键可在安装助手的「使用教程」页进入「唤出键设置」。

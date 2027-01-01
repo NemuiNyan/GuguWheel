@@ -12,6 +12,8 @@ namespace GuguWheel
     {
         const BindingFlags Static=BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Static;
         static FieldInfo board, serial, frame, style, kind;
+        static FieldInfo polygonToolField;
+        static MethodInfo selectionScope;
         static MethodInfo configure;
         static int session;
         internal static bool CanLiquify { get; private set; }
@@ -163,9 +165,29 @@ namespace GuguWheel
                 pending=-1;
                 return;
             }
+            bool every=pending==23;
+            if((pendingTool==11 || pendingTool==12) && polygonToolField!=null && selectionScope!=null)
+            {
+                try
+                {
+                    var polygon=polygonToolField.GetValue(null);
+                    if(polygon!=null)
+                    {
+                        selectionScope.Invoke(polygon,new object[]{every});
+                        int chosen=pending;
+                        pending=-1;
+                        WheelPlugin.Log.LogInfo($"[wheel] option applied tool={pendingTool} scope={(every?"all":"current")} id={chosen}");
+                        return;
+                    }
+                }
+                catch(Exception e)
+                {
+                    WheelPlugin.Log.LogWarning("[wheel] direct selection scope failed: "+e.Message);
+                }
+            }
             var anchor=optionAnchor?.GetValue(null) as RectTransform;
             if(anchor==null) return;
-            string name=pending==22?"Current layer":"All layers";
+            string name=every?"All layers":"Current layer";
             var panel=anchor.Find("Strokora Selection controls");
             if(panel==null || !panel.gameObject.activeInHierarchy) return;
             var child=panel.Find("Strokora "+name);
@@ -293,6 +315,11 @@ namespace GuguWheel
                 prefix:new HarmonyMethod(typeof(WheelBridge),nameof(BeforeConfigure)),
                 postfix:new HarmonyMethod(typeof(WheelBridge),nameof(AfterConfigure)));
             optionAnchor=method.DeclaringType.GetField("_rect",Static);
+            var bridge=method.DeclaringType.Assembly.GetType("Strokora.GameBridge.BrushPaletteBridge",false);
+            var polygonTool=bridge?.GetNestedType("PolygonTool",BindingFlags.Public|BindingFlags.NonPublic);
+            polygonToolField=bridge?.GetField("_polygon",Static);
+            selectionScope=polygonTool?.GetMethod("Scope",BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic,
+                null,new[]{typeof(bool)},null);
             harmony.Patch(tick,prefix:new HarmonyMethod(typeof(WheelBridge),nameof(BeforeFrame)),postfix:new HarmonyMethod(typeof(WheelBridge),nameof(AfterFrame)));
             installed=true;
             try { BindGradientPicker(method.DeclaringType.Assembly); }

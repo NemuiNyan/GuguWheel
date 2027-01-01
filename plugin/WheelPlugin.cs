@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace GuguWheel
 {
-    [BepInPlugin(Id, "GuguWheel", "1.0.0")]
+    [BepInPlugin(Id, "GuguWheel", "1.0.1")]
     public sealed class WheelPlugin : BaseUnityPlugin
     {
         public const string Id = "com.dsh.guguwheel";
