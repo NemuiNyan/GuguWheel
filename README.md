@@ -63,7 +63,6 @@ GuguWheel 是一个面向 Windows x64 版《Draw & Guess》的画板工具轮盘
 - 当前工具有明确的选中状态
 - 未就绪、不可用或只支持特定画板的工具会降低亮度并显示状态提示
 - 轮盘选择会通过 Strokora 的原生工具入口完成，保留原有的工具初始化和选项逻辑
-- 茶绘非全屏模式下，选区手柄和选区拖动有额外的输入保护
 
 ## 安装
 
@@ -84,7 +83,7 @@ Draw&Guess.exe
 Draw&Guess_Data/Managed/Assembly-CSharp.dll
 ```
 
-升级已有安装时，安装助手会迁移插件并保留快捷键配置。普通卸载只移除 GuguWheel。高级卸载可以同时移除由安装助手部署的 BepInEx 文件。
+检测到旧版 GuguWheel 时，中间按钮会显示“更新插件”，更新会替换插件并保留快捷键配置；已经是当前版本时，中间按钮才显示“卸载轮盘”。普通卸载只移除 GuguWheel。高级卸载可以同时移除由安装助手部署的 BepInEx 文件。
 
 ### 已有 BepInEx 环境的用户
 
@@ -236,7 +235,6 @@ pwsh -NoProfile -File ./build.ps1 `
 - Windows x64 离线安装助手
 - BepInEx 安装、升级、普通卸载和高级卸载
 - 快捷键配置
-- 茶绘非全屏模式下的选区输入保护
 
 ### 计划中
 
@@ -273,7 +271,7 @@ pwsh -NoProfile -File ./build.ps1 `
 4. 在真实游戏环境中手动验证相关功能
 5. 提交 Pull Request，并说明复现步骤、测试环境和改动范围
 
-开发规范、发布清单和第三方依赖边界请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
+贡献流程和开发说明请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 许可证与上游来源
 
