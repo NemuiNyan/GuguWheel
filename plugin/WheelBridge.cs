@@ -36,8 +36,8 @@ namespace GuguWheel
 
         static int pickStop=-1;
         static int pickFrame;
-        static MethodInfo sample, setStop, gradientFlags;
-        static FieldInfo choice;
+        static MethodInfo sample, setStop, takeStop, gradientFlags;
+        static FieldInfo choice, gradientAdapter;
         static bool pickInstalled;
         static int consumedFrame=-1;
         static DrawModule consumedBoard;
@@ -47,15 +47,17 @@ namespace GuguWheel
             var fill=asm.GetType("Strokora.GameBridge.FillBridge");
             var dropper=asm.GetType("Strokora.GameBridge.DropperBridge");
             const BindingFlags instance=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
-            var adapter=fill?.GetField("Adapter",Static)?.FieldType;
+            gradientAdapter=fill?.GetField("Adapter",Static);
+            var adapter=gradientAdapter?.FieldType;
             var press=adapter?.GetMethod("GradientPress",instance,null,new[]{typeof(DrawModule),typeof(int)},null);
             choice=adapter?.GetField("_choice",instance);
             setStop=choice?.FieldType.GetMethod("SetStop",instance,null,new[]{typeof(int),typeof(Color)},null);
+            takeStop=choice?.FieldType.GetMethod("TakeStop",instance,null,Type.EmptyTypes,null);
             sample=dropper?.GetMethod("TryPickDrawableColor",Static,null,new[]{typeof(DrawModule),typeof(int)},null);
             gradientFlags=fill?.GetMethod("GradientFlags",Static,null,new[]{typeof(DrawModule)},null);
-            if(press==null || setStop==null || sample==null || gradientFlags==null)
+            if(press==null || setStop==null || takeStop==null || sample==null || gradientFlags==null || gradientAdapter==null)
             {
-                WheelPlugin.Log.LogWarning($"[wheel] gradient binding failed adapter={adapter} press={press!=null} choice={choice!=null} stop={setStop!=null} sample={sample!=null}");
+                WheelPlugin.Log.LogWarning($"[wheel] gradient binding failed adapter={adapter} press={press!=null} choice={choice!=null} stop={setStop!=null} take={takeStop!=null} sample={sample!=null}");
                 return;
             }
             harmony.Patch(press,prefix:new HarmonyMethod(typeof(WheelBridge),nameof(OnGradientPress)));
@@ -119,6 +121,17 @@ namespace GuguWheel
             }
         }
 
+        static void SyncGradientStop(int index)
+        {
+            if((uint)index>1u || gradientAdapter==null || choice==null || takeStop==null) return;
+            var adapter=gradientAdapter.GetValue(null);
+            var selected=adapter==null?null:choice.GetValue(adapter);
+            if(selected==null) return;
+            int current=Convert.ToInt32(takeStop.Invoke(selected,null));
+            if(current!=index) takeStop.Invoke(selected,null);
+            WheelPlugin.Log.LogInfo($"[wheel] gradient stop highlighted={(index==0?"start":"end")}");
+        }
+
         static int pending=-1, pendingTool, pendingSession;
         static float pendingUntil;
         static int optionFrame;
@@ -131,6 +144,7 @@ namespace GuguWheel
             if(index<22)
             {
                 pickStop=index-20;
+                SyncGradientStop(pickStop);
                 pickFrame=Time.frameCount;
                 BrushWheel.PickNotice((pickStop==0?"起始色":"终点色")+"    点击画布取色  ·  Esc 取消");
                 WheelPlugin.Log.LogInfo($"[wheel] waiting for gradient stop={pickStop}");

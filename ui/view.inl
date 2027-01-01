@@ -22,7 +22,7 @@ static void PaintPage(Gdiplus::Graphics* g,const FrameAnim& anim){
  fmt.SetTrimming(StringTrimmingEllipsisPath);g->DrawString(s.c_str(),-1,&font,RectF(x,y,w,h),&fmt,&brush);};
  S left=L"游戏目录",middle=L"安装轮盘",right=L"使用教程",status=L"请先退出游戏，再安装或卸载";
  if(page==Home){
- text(L"GuguWheel    /    1.2.1",163,479,632,44,28,blue,true);
+ text(L"GuguWheel    /    1.2.2",163,479,632,44,28,blue,true);
  S title=dir.empty()?L"请选择游戏目录":!state.issue.empty()?L"请检查加载环境":state.previous?L"旧版轮盘可升级":state.present?L"轮盘已安装":L"游戏已就绪";
  if(state.previous)middle=L"升级轮盘";else if(state.present)middle=L"卸载轮盘";
  if(dir.empty()||!state.issue.empty())middle=L"检测环境";
@@ -40,8 +40,8 @@ static void PaintPage(Gdiplus::Graphics* g,const FrameAnim& anim){
  text(title,204,191,798,82,49,ink,true);
  if(page==Help){
  box(928,198,392,62,30,hover==10?Color(185,221,255):Color(222,239,255),Color(185,217,248));
- text(L"更新说明   ·   1.2.1",928,198,392,62,28,blue,true,true);
- }else text(L"GuguWheel    /    1.2.1",939,202,365,58,29,blue,true,true);
+ text(L"更新说明   ·   1.2.2",928,198,392,62,28,blue,true,true);
+ }else text(L"GuguWheel    /    1.2.2",939,202,365,58,29,blue,true,true);
  left=L"返回首页";
  if(page==Help){
  left=L"唤出键设置";middle=L"知道了";right=L"开源许可证";
