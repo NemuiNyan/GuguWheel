@@ -111,7 +111,7 @@ Draw&Guess_Data/Managed/Assembly-CSharp.dll
 
 ### 轮盘与二级选项
 
-这些轮盘图片由仓库内的离线渲染器生成，使用插件实际的图标、布局和文字参数。它们用于展示界面结构，不是游戏截图。
+以下图片用于展示轮盘界面结构，不代表所有分辨率下的实际游戏截图。
 
 <p align="center">
   <img src="docs/images/wheel.png" width="31%" alt="轮盘待机界面">
@@ -153,7 +153,7 @@ Draw&Guess_Data/Managed/Assembly-CSharp.dll
 - 喷枪等工具是否可用取决于当前画板类型和 Strokora 配置
 - Strokora 未启动、画板尚未准备好或当前工具状态不允许操作时，轮盘会显示“未就绪”
 - 安装助手目前没有代码签名，Windows 可能显示 SmartScreen 提示
-- 轮盘图片是离线渲染图，不能代表所有分辨率下的实际界面尺寸
+- 轮盘演示图主要用于说明布局，实际显示效果会随分辨率和界面缩放变化
 
 ### 已知行为
 
@@ -227,15 +227,6 @@ pwsh -NoProfile -File ./build.ps1 `
 
 检查会使用临时模拟目录验证游戏发现、安装、快捷键保存、卸载和冲突保护。它不会启动或修改真实游戏安装。
 
-### 重新生成演示图片
-
-```powershell
-python -m pip install Pillow numpy
-python tools/render_wheel_preview.py
-```
-
-该脚本会更新 `docs/images/wheel.png`、`wheel-eraser.png` 和 `wheel-selection.png`。安装助手截图由构建测试中的离线渲染流程生成。
-
 ## 项目状态
 
 ### 已完成
@@ -297,3 +288,4 @@ Release 中的完整安装器内嵌 BepInEx 6.0.0-be.793 Unity Mono x64 和相�
 - 感谢 BepInEx、HarmonyX、MonoMod、Mono.Cecil、AssetRipper.Primitives 和 UnityDoorstop 项目
 - 感谢 Strokora 社区对画板工具和兼容性问题的反馈
 - 感谢所有提交问题、测试版本和改进建议的贡献者
+
