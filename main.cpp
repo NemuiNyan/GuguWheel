@@ -225,7 +225,7 @@ void click(HWND h,int key){
  if(key!=2)return;
  state=inspect(dir);
  if(!state.issue.empty()){note=state.issue;return;}
- if(state.present&&!state.previous){page=Uninstall;full=false;reason=fullIssue(dir);return;}
+ if(state.present&&!state.previous&&!state.update){page=Uninstall;full=false;reason=fullIssue(dir);return;}
  perform(h,Install);return;
  }
  if(page==Help){if(key==1){draft=hot;page=Keys;}else if(key==2)page=Home;else if(key==3)license();else if(key==10)page=Updates;return;}

@@ -23,14 +23,15 @@ static void PaintPage(Gdiplus::Graphics* g,const FrameAnim& anim){
  S left=L"游戏目录",middle=L"安装轮盘",right=L"使用教程",status=L"请先退出游戏，再安装或卸载";
  if(page==Home){
  text(L"GuguWheel    /    1.2.2",163,479,632,44,28,blue,true);
- S title=dir.empty()?L"请选择游戏目录":!state.issue.empty()?L"请检查加载环境":state.previous?L"旧版轮盘可升级":state.present?L"轮盘已安装":L"游戏已就绪";
- if(state.previous)middle=L"升级轮盘";else if(state.present)middle=L"卸载轮盘";
+ S title=dir.empty()?L"请选择游戏目录":!state.issue.empty()?L"请检查加载环境":state.update?L"发现新版本，可更新":state.previous?L"旧版轮盘可升级":state.present?L"轮盘已安装":L"游戏已就绪";
+ if(state.update)middle=L"更新插件";else if(state.previous)middle=L"升级轮盘";else if(state.present)middle=L"卸载轮盘";
  if(dir.empty()||!state.issue.empty())middle=L"检测环境";
  box(145,532,680,135,32,Color(222,255,255,255),Color(193,217,241));
  text(title,174,538,616,60,32,ink,true);
  text(dir.empty()?L"点击下方「游戏目录」手动选择":dir.wstring(),174,594,622,57,26,muted);
  if(dir.empty())status=L"未选择游戏目录，请从列表选择或手动指定";
  else if(!state.issue.empty())status=state.issue;
+ else if(state.update)status=L"检测到旧版插件，更新会保留快捷键和配置";
  else if(state.present)status=L"照常启动 Strokora，进入画板后按 "+hot+L" 呼出轮盘";
  else if(state.fresh)status=L"首次安装自动配置 BepInEx 6   ·   无需联网";
  else if(state.previous)status=L"升级会迁移现有轮盘，并保留快捷键";
@@ -52,7 +53,7 @@ static void PaintPage(Gdiplus::Graphics* g,const FrameAnim& anim){
  status=L"部分笔刷需要在 Strokora 中启用多种笔刷工具";
  }else if(page==GameOpen){
  left=L"取消";middle=waiting?L"等待退出":L"已退出，重试";right=waiting?L"已发送请求":L"确认关闭游戏";
- S op=pendingAction==gw::Install?(state.previous?L"升级轮盘":L"安装轮盘"):pendingAction==gw::Full?L"卸载轮盘和 BepInEx":L"卸载轮盘";
+ S op=pendingAction==gw::Install?((state.update||state.previous)?L"更新轮盘":L"安装轮盘"):pendingAction==gw::Full?L"卸载轮盘和 BepInEx":L"卸载轮盘";
  text(L"请先保存作品，退出游戏后再"+op+L"。",200,290,1150,82,38,ink,true);
  box(201,399,1134,164,28,Color(232,244,255),Color(196,218,243));
  text(L"手动退出游戏后，点「已退出，重试」继续。",242,418,1050,58,31,blue,true);

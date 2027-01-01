@@ -103,13 +103,14 @@ inline void validate(P dir){
  for(auto it:items)guard(dir,it.path);for(auto f:{old,cfg,prior})guard(dir,f);
 }
 enum Action{Install=1,Remove,Full,SaveHotkey};
-struct State {bool present=false,previous=false,fresh=false;S issue;};
+struct State {bool present=false,previous=false,update=false,fresh=false;S issue;};
 inline State inspect(P dir){
  State st;
  try{
  validate(dir);
  st.present=fs::exists(dir/dll);st.previous=fs::exists(dir/old);
  if(st.present&&!supportedWheel(dir/dll))stop(L"发现不同版本的 GuguWheel，已保留原文件");
+ if(st.present)st.update=!matches(dir/dll,324);
  if(st.previous&&!legacy(dir/old))stop(L"旧轮盘版本无法确认，请先移出插件目录");
  st.fresh=!fs::exists(dir/L"BepInEx/core")&&!fs::exists(dir/L"winhttp.dll")&&!fs::exists(dir/L"doorstop_config.ini")&&!fs::exists(dir/L".doorstop_version");
  if(st.fresh){
@@ -174,6 +175,7 @@ inline void apply(P dir,Action action){
  if(action==Install){
  if(st.fresh)for(auto i:items)if(i.id!=324)tx.put(dir/i.path,payload(i.id));
  if(!st.present)tx.put(dir/dll,payload(324));
+ else if(st.update){tx.take(dir/dll);tx.put(dir/dll,payload(324));}
  if(st.previous&&fs::exists(dir/prior)&&!fs::exists(dir/cfg)){
  auto settings=bytes(dir/prior);std::smatch m;
  if(std::regex_search(settings,m,std::regex("(^|\\n)Hotkey\\s*=\\s*([A-Za-z0-9]+)\\s*(\\n|$)")))
